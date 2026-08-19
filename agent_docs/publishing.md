@@ -1,33 +1,17 @@
-# VS Code Extension Publishing & Bundling
+# Extension Publishing & Bundling
 
-The `fle-lsp` project uses a zero-configuration bundling strategy to simplify the user experience.
+> [!NOTE]
+> **VS Code Extension Deprecation & Removal**:
+> The VS Code extension (`vs-code-support/`) and its associated release workflow (`.github/workflows/extension-release.yml`) have been removed from this repository to address npm dependency security vulnerabilities and focus development on the Zed editor.
 
-## Bundling Strategy: Platform-Specific VSIX
+## Historical Bundling Strategy (Legacy VS Code)
 
-We do not expect the user to have Go installed. Instead, we bundle the compiled `fle-lsp` binary directly into the extension for their specific platform.
+Historically, the project used a zero-configuration bundling strategy for VS Code to simplify user installation without requiring Go to be installed:
+- Cross-compiled `fle-lsp` binaries were placed in `vs-code-support/bin/`.
+- The Node.js client dynamically detected the operating system and launched the platform binary.
+- Multi-platform `.vsix` packages were generated for `linux-x64`, `win32-x64`, `darwin-x64`, and `darwin-arm64`.
 
-### Structure
-- **Binary Location**: All binaries are placed in `vs-code-support/bin/`.
-- **Naming**: 
-  - Windows: `fle-lsp.exe`
-  - Others: `fle-lsp`
+## Zed Distribution
 
-### Client Resolution (`client.js`)
-The VS Code client dynamically detects the operating system using `os.platform()` and points the language server to the correct file within the extension's `bin/` directory.
+The project now focuses on Zed support located in `zed-support/`. Zed uses a native WebAssembly/Rust extension combined with Tree-sitter and directly invokes the `fle-lsp` binary.
 
-## Automated Workflow (GitHub Actions)
-
-The `.github/workflows/extension-release.yml` uses a matrix build to produce optimized `.vsix` files for:
-- `linux-x64`
-- `win32-x64`
-- `darwin-x64` (Intel Macs)
-- `darwin-arm64` (Apple Silicon)
-
-### Release Steps
-1.  **Trigger**: Push a tag starting with `v*`.
-2.  **Matrix Build**: Cross-compile the Go server for each target.
-3.  **Package**: Run `npx vsce package --target <target>`.
-4.  **Release**: All four `.vsix` packages are attached to the GitHub Release.
-
-> [!TIP]
-> This strategy ensures that when a user installs the extension, the Correct Binary for their machine is already included.

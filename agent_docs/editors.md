@@ -59,11 +59,12 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 ```
 
-## 4. VS Code
-The extension is available in the `vs-code-support` directory for local side-loading.
+## 4. VS Code (Deprecated / Removed)
 
-### Naming Conventions
-- **Command IDs**: The extension defines UI commands (e.g., `fle.convertGeoJsonUI`) that delegate to internal LSP commands (`fle.convertGeoJson`). This prevents command registration conflicts with the LSP client.
+> [!NOTE]
+> The dedicated VS Code extension (`vs-code-support/`) has been removed from this repository due to npm dependency maintenance overhead and security warnings on GitHub.
+>
+> `fle-lsp` remains a fully standard Language Server Protocol implementation and can still be used with generic LSP clients in VS Code if needed.
 
 ## Multi-Editor Compatibility Notes
 

@@ -27,9 +27,5 @@ go.work.sum
 # env file
 .env
 
-# VSCode extension dependencies
-node_modules/
-vs-code-support/node_modules/
-
 # Local binary
 fle-lsp

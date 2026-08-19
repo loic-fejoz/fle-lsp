@@ -15,7 +15,7 @@ A high-performance [Language Server Protocol](https://microsoft.github.io/langua
 **How to start?**
 
 1.  **Build**: `go build -o fle-lsp ./cmd/main.go`
-2.  **Configure**: Add the binary to your PATH and point your favorite LSP client (VS Code, Neovim, etc.) to it.
+2.  **Configure**: Add the binary to your PATH and point your favorite LSP client (Zed, Neovim, Helix, etc.) to it.
 
 ---
 
@@ -48,9 +48,6 @@ FLE LSP transforms your text editor into a powerful radio logging workstation:
     -   **Distance/Bearing**: Instant calculations from your `mygrid` to the worked callsign.
     -   **Daily Statistics**: Real-time QSO counts per session directly in the editor.
 -   **Semantic Highlighting**: Rich, context-aware coloring for all FLE elements.
-
-> [!TIP]
-> Use the included **FLE Original** theme in VS Code for the best semantic highlighting experience.
 
 ---
 
@@ -112,9 +109,9 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 ```
 
-### VS Code
-1. Navigate to `vs-code-support/` and run `npm install`.
-2. Open the folder in VS Code and press `F5` to launch.
+### VS Code (Deprecated)
+> [!NOTE]
+> The dedicated VS Code extension (`vs-code-support/`) has been removed from this repository to address npm dependency security vulnerabilities and streamline maintenance. Zed is now the primary supported editor. VS Code users can still connect to `fle-lsp` using generic Language Server Protocol client extensions.
 
 ---
 
